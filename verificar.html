@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Grachi · Verificar la subida</title>
+<style>
+*{box-sizing:border-box}html{min-height:100%;background:radial-gradient(80% 23em at 10% 0,#b51b52,transparent),#381033;color:#fff;font:16px/1.55 Arial,Helvetica,sans-serif}
+body{margin:0}main{width:min(90%,740px);margin:clamp(24px,7vh,78px) auto 42px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #e8789c70;padding-bottom:13px;flex-wrap:wrap}
+header strong{font-size:13px;letter-spacing:.14em;color:#ffe39c}
+h1{font-size:clamp(29px,5vw,44px);letter-spacing:-.025em;line-height:1.15;margin:28px 0 14px}p{color:#fbdde9;margin:0 0 22px}
+a{color:#ffdb69;text-underline-offset:4px;font-weight:650}nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap;margin:22px 0}
+button,.cta{border-radius:11px;border:0;background:#ffda55;color:#500e37;padding:13px 19px;text-decoration:none;font-weight:750;font-size:16px;cursor:pointer}
+button:disabled{opacity:.65}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+input,textarea{background:#260d24;border:1px solid #b77396;color:#fff;width:100%;border-radius:8px;padding:12px;font:15px/1.5 monospace;margin:7px 0 19px}
+textarea{display:block;resize:vertical;font-size:13px}label{font-weight:600}progress{width:100%;height:15px;accent-color:#ffd85e}
+ul{padding:0;margin:12px 0 20px}li{list-style:none;border-bottom:1px solid #fff2;padding:9px 0;display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+li span{color:#ffcbdc;font-variant-numeric:tabular-nums}#msg{font-weight:680;color:#fff;margin:10px 0 16px}small{display:block;font-size:14px;color:#f7c9df}#issues{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffe080}
+</style></head><body><main>
+<header><strong>GRACHI &nbsp; / &nbsp; CREA TU VIDEO</strong><a href="./">Abrir el juego</a></header>
+<h1>Verificar la subida</h1>
+<p>Revisá las cinco tandas antes de insertar el juego en Blogger. El control compara el contenido de los archivos publicados con el original.</p>
+<progress id="bar" value="0" max="17" aria-label="Archivos revisados"></progress><div id="msg" role="status">Listo para comprobar 17 archivos.</div>
+<ul id="status"></ul>
+<div id="issues"></div>
+<nav><button id="verify">Verificar archivos</button><a href="blogger.html">Código para Blogger</a></nav>
+<small>La verificación completa descarga unos 84 MB. Con datos móviles podés abrir el juego directamente. También comprueba los datos mientras carga.</small>
+<script>
+const groups=[[{"file":"01-grachi-01-88a3a37cf618.bin","sha":"88a3a37cf6186419f4195bc95c1d0b55c8820a3054e68aff9f400286cb2e5fd9"},{"file":"01-grachi-02-3e4dcbc782a9.bin","sha":"3e4dcbc782a9f5c39e5524f657145fdf970f052f7212a12ff6b82b980e07a90e"},{"file":"01-grachi-03-007b15b3064f.bin","sha":"007b15b3064fcb4a9a9bab44b6d7126aeed99fd16b213b58546284cfd7ce4d85"}],[{"file":"02-grachi-04-e1f6050c9d54.bin","sha":"e1f6050c9d54e9cc816d8bd53626a327dbf0d99461d886c65d3047fafbbf6e1f"},{"file":"02-grachi-05-a09065b2f5e3.bin","sha":"a09065b2f5e3d2a0faa9fd0c4ed0e153c3a42a26748b077da0157b6cabb61ecd"},{"file":"02-grachi-06-af7995829f10.bin","sha":"af7995829f103ef922d53d4a73679e6e35f8d626ea38c4783e5a805e48fde48b"}],[{"file":"03-grachi-07-2351d673f98b.bin","sha":"2351d673f98b12e520c787c140f8537ac35103e1eeb6b4c56dde71931ff1f2f5"},{"file":"03-grachi-08-b0b30d61e1a5.bin","sha":"b0b30d61e1a550d2130ee24ed6dfbb867fff10ed7317a6504f4e4e72b19f6534"},{"file":"03-grachi-09-992a8407af49.bin","sha":"992a8407af49f9d86387215ed8f5aa9ef429cf0e25b6ad92e29e41598ca2a3d5"}],[{"file":"04-grachi-10-c10a697aea76.bin","sha":"c10a697aea76f72436687a90f2ae90a71b59c26b4f903e3dbf6e97609a0d2dd7"},{"file":"04-grachi-11-8c82be4ae47f.bin","sha":"8c82be4ae47fedc0e86019f69669ca1415bd41e3d5b11871be2ac831dc6c6ea3"},{"file":"04-grachi-12-dc786bc88ff4.bin","sha":"dc786bc88ff449dce4e13d58c403452bba6d84f803b3a0e90b89e48ac0800eb1"}],[{"file":"05-grachi-13-d8893316ac42.bin","sha":"d8893316ac42f15e0f6d667665ab176a0137eeec10518fcf3b472894eea258db"},{"file":"05-grachi-14-6a75c86e0951.bin","sha":"6a75c86e09519a3710f4552194d17f116fda0a080537f2fc31cccc20b8992156"},{"file":"05-grachi-15-5d56ab8da732.bin","sha":"5d56ab8da7328c7d444d1165a35b01ec427d96eb6423e59f448a1b70408f74a9"},{"file":"index.html","sha":"68cdb34465760f59d728492e0af35ff423b4819a2934237dfd84522768249c1c"},{"file":"blogger.html","sha":"ad468a8cb3322de841e1aa62533938ba7e61480df022ea97e8431e98a3399cf3"}]],q=id=>document.getElementById(id);
+const all=groups.flat();
+if(location.protocol==='file:'){
+ q('msg').textContent='Abrí verificar.html desde el sitio publicado en GitHub Pages.';q('verify').disabled=true;
+}
+q('bar').max=all.length;
+function reset(){
+ q('status').replaceChildren();q('bar').value=0;q('issues').textContent='';
+ groups.forEach((g,j)=>{
+  const li=document.createElement('li');
+  li.innerHTML='<strong>Tanda 0'+(j+1)+'</strong><span id="r'+j+'">Pendiente · '+g.length+' archivos</span>';q('status').appendChild(li);
+ })
+}
+reset();
+q('verify').onclick=async()=>{
+ q('verify').disabled=true;reset();
+ const issues=[];let n=0;
+ for(const [i,g] of groups.entries()){
+  let ok=0;
+  await Promise.all(g.map(async f=>{
+   let timer;
+   try{
+    const ac=new AbortController();timer=setTimeout(()=>ac.abort(),90000);
+    const r=await fetch(f.file,{cache:'no-cache',signal:ac.signal});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const a=await r.arrayBuffer(),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),n=>n.toString(16).padStart(2,'0')).join('');
+    if(digest!==f.sha)throw Error('otra versión o archivo incompleto');
+    ok++;
+   }catch(e){issues.push('Tanda 0'+(i+1)+' · '+f.file+' ('+e.message+')')}
+   finally{clearTimeout(timer);n++;q('bar').value=n;q('msg').textContent=n+' de '+all.length+' archivos revisados.'}
+  }));
+  q('r'+i).textContent=ok===g.length?'Completa · '+ok+' de '+g.length:'Revisar · '+ok+' de '+g.length;
+ }
+ q('msg').textContent=issues.length?'Hay '+issues.length+' archivos para revisar.':'Todo listo. Los '+n+' archivos coinciden.';
+ q('issues').textContent=issues.length?'Comprobá la conexión y los nombres de estos archivos en la raíz del repositorio.\n'+issues.join('\n'):'';
+ q('verify').disabled=false;
+};
+</script></main></body></html>

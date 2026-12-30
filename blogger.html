@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Grachi · Insertar en Blogger</title>
+<style>
+*{box-sizing:border-box}html{min-height:100%;background:radial-gradient(80% 23em at 10% 0,#b51b52,transparent),#381033;color:#fff;font:16px/1.55 Arial,Helvetica,sans-serif}
+body{margin:0}main{width:min(90%,740px);margin:clamp(24px,7vh,78px) auto 42px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #e8789c70;padding-bottom:13px;flex-wrap:wrap}
+header strong{font-size:13px;letter-spacing:.14em;color:#ffe39c}
+h1{font-size:clamp(29px,5vw,44px);letter-spacing:-.025em;line-height:1.15;margin:28px 0 14px}p{color:#fbdde9;margin:0 0 22px}
+a{color:#ffdb69;text-underline-offset:4px;font-weight:650}nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap;margin:22px 0}
+button,.cta{border-radius:11px;border:0;background:#ffda55;color:#500e37;padding:13px 19px;text-decoration:none;font-weight:750;font-size:16px;cursor:pointer}
+button:disabled{opacity:.65}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+input,textarea{background:#260d24;border:1px solid #b77396;color:#fff;width:100%;border-radius:8px;padding:12px;font:15px/1.5 monospace;margin:7px 0 19px}
+textarea{display:block;resize:vertical;font-size:13px}label{font-weight:600}progress{width:100%;height:15px;accent-color:#ffd85e}
+ul{padding:0;margin:12px 0 20px}li{list-style:none;border-bottom:1px solid #fff2;padding:9px 0;display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+li span{color:#ffcbdc;font-variant-numeric:tabular-nums}#msg{font-weight:680;color:#fff;margin:10px 0 16px}small{display:block;font-size:14px;color:#f7c9df}#issues{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffe080}
+</style></head><body><main>
+<header><strong>GRACHI &nbsp; / &nbsp; CREA TU VIDEO</strong><a href="./">Abrir el juego</a></header>
+<h1>Insertar Grachi en Blogger</h1>
+<p>Pegá el código en la vista HTML de una página o entrada. El enlace de abajo permite jugar en una pestaña aparte y guardar el video desde el móvil.</p>
+<label for="url">Dirección del juego en GitHub Pages</label>
+<input type="url" id="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://tuusuario.github.io/grachi/">
+<label for="code">Código para Blogger</label>
+<textarea id="code" readonly rows="8" spellcheck="false"></textarea>
+<nav><button id="copy">Copiar código</button><a id="play" href="./" target="_blank" rel="noopener">Probar el juego</a><a href="verificar.html">Verificar la subida</a></nav>
+<div id="msg" role="status"></div>
+<small>Este código sirve para una página o entrada. Si el blog usa el tema antiguo de Grachi a pantalla completa, podés abrir la URL de GitHub Pages directamente o usar el tema de pantalla completa de abajo.</small>
+<details><summary style="cursor:pointer;color:#ffda67;font-weight:700;margin:18px 0">Tema XML para un blog exclusivo del juego</summary>
+<p>Guardá primero una copia de tu tema. El XML muestra solamente el juego en toda la ventana y reemplaza el diseño actual. Restauralo en Tema → Restaurar. No hace falta importar datos ni borrar las entradas que ya tenés.</p>
+<button id="xml">Descargar el tema XML</button></details>
+<script>
+const $=k=>document.getElementById(k);
+const input=$('url'),out=$('code'),msg=$('msg');
+if(location.protocol!=='file:')input.value=new URL('./',location.href).href;
+let url='';
+function render(){
+ try{
+  const u=new URL(input.value.trim());
+  if((u.protocol!=='https:'&&u.hostname!=='127.0.0.1'&&u.hostname!=='localhost')||u.username||u.password||u.hostname==='github.com'||u.protocol==='file:')throw Error();
+  u.search=u.hash='';u.pathname=u.pathname.replace(/(index|blogger|verificar)\.html$/,'').replace(/\/?$/,'/');
+  url=u.href.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  $('play').href=u.href;
+  out.value='<div style="max-width:1400px;margin:0 auto">\n  <iframe title="Grachi · Crea tu video" src="'+url+'" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;height:clamp(300px,calc(47vw + 110px),790px);border:0;background:#981639"></iframe>\n  <a href="'+url+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px">Abrir Grachi en otra pestaña</a>\n</div>';
+  $('copy').disabled=$('xml').disabled=false;msg.textContent='';
+ }catch(_){
+  out.value='';url='';$('copy').disabled=$('xml').disabled=true;msg.textContent='Ingresá el enlace HTTPS de GitHub Pages que aparece en Visit site.';
+ }
+}
+input.oninput=render;render();
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(out.value);msg.textContent='Código copiado.'}
+ catch(_){out.focus();out.select();msg.textContent='El código quedó seleccionado. Elegí Copiar.'}
+};
+$('xml').onclick=()=>{
+ if(!url)return;
+ const data=`<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version="2" b:responsive="true" b:css="false" b:js="false" lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr">
+<head>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Grachi · Crea tu video</title>
+<b:skin><![CDATA[
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#981639}
+#juego{display:block;width:100%;height:100%;height:100dvh;border:0}
+#grachiwidgets,#navbar-iframe{display:none!important}
+]]></b:skin></head>
+<body>
+<iframe allow="autoplay; fullscreen" allowfullscreen="allowfullscreen" id="juego" src="${url}" title="Grachi · Crea tu video"></iframe>
+<b:section class="main" id="grachiwidgets" maxwidgets="1" showaddelement="no"/>
+</body></html>`;
+ const a=document.createElement('a'),b=new Blob([data],{type:'application/xml;charset=utf-8'});
+ a.href=URL.createObjectURL(b);a.download='Grachi-GitHub-Pages.xml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+</script>
+</main></body></html>
